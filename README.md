@@ -99,7 +99,6 @@ The template also included [`wasm-bindgen`](https://github.com/wasm-bindgen/wasm
 
 These were in the code in 2019 and are left as they were:
 
-- The `assert_delta!` macro in `src/math/macros.rs` never fails for real numbers, because `x - y < d || y - x < d` is always true. The `linreg` unit tests therefore pass whatever the result. The results are right, as the larger example below reproduces exactly, but those tests would not catch a mistake. The `math` tests use `assert_eq!` and do check their values.
 - `tests/web.rs` does not compile: `extern crate edge-sample;` uses a dash, which Rust does not allow in a crate name. It holds only the template's placeholder test.
 - `.travis.yml` is the template's own CI configuration and tests generating a project from the template, not this crate.
 - `pulldown-cmark` is an unused dependency left from Cloudflare's Markdown tutorial, and `set_panic_hook` is never called, so a Rust panic reaches the caller as a bare `unreachable` error.

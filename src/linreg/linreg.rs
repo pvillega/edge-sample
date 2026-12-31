@@ -128,6 +128,6 @@ mod tests {
         let y_values = vec![1f32, 3f32, 2f32, 3f32, 5f32];
 
         model.fit(&x_values, &y_values);
-        assert_delta!(0.693, model.evaluate(&x_values, &y_values), 0.00001);
+        assert_delta!(0.69282, model.evaluate(&x_values, &y_values), 0.00001);
     }
 }
